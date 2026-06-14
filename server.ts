@@ -306,6 +306,11 @@ app.post("/api/auth/register", (req, res) => {
     return res.status(400).json({ error: "Name, Government ID, and Password PIN are required" });
   }
 
+  const cleanPhone = String(phone || "").trim();
+  if (!cleanPhone || !/^\d{10}$/.test(cleanPhone)) {
+    return res.status(400).json({ error: "Mobile Phone Number is required and must contain exactly 10 digits" });
+  }
+
   const cleanId = govId.trim();
   if (farmerProfilesDb[cleanId]) {
     return res.status(400).json({ error: "A farming profile with this Government ID already exists" });

@@ -45,6 +45,7 @@ export default function LoginRegister({
   // Form Fields
   const [govId, setGovId] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [location, setLocation] = useState('');
@@ -143,6 +144,26 @@ export default function LoginRegister({
       // Registration mode
       if (!name.trim()) {
         setErrorMessage("Please specify your Farmer Full Name.");
+        setLoading(false);
+        return;
+      }
+
+      // Phone number validation: must contain exactly 10 digits
+      const phoneDigits = phone.trim();
+      if (!phoneDigits) {
+        setErrorMessage("Mobile Phone Number is required.");
+        setLoading(false);
+        return;
+      }
+      if (!/^\d{10}$/.test(phoneDigits)) {
+        setErrorMessage("Phone number must contain exactly 10 digits (numbers only).");
+        setLoading(false);
+        return;
+      }
+
+      // Security PIN confirmation check
+      if (password !== confirmPassword) {
+        setErrorMessage("Confirm Security PIN does not match your Security PIN.");
         setLoading(false);
         return;
       }
@@ -331,10 +352,11 @@ export default function LoginRegister({
                     <div className="space-y-1">
                       <label className="text-[10px] text-gray-400 font-bold uppercase tracking-wider font-mono flex items-center gap-1.5">
                         <Phone className="w-3.5 h-3.5 text-emerald-450" />
-                        <span>{t.phoneNo}</span>
+                        <span>{t.phoneNo} <span className="text-emerald-550">*</span></span>
                       </label>
                       <input
                         type="tel"
+                        required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="e.g. 9845012345"
@@ -444,6 +466,24 @@ export default function LoginRegister({
                 />
               </div>
 
+              {/* Confirm Password PIN Field (Register only) */}
+              {!isLogin && (
+                <div className="space-y-1">
+                  <label className="text-[10px] text-gray-400 font-semibold uppercase tracking-wider font-mono flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-emerald-450" />
+                    <span>Confirm Security PIN <span className="text-emerald-555">*</span></span>
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="Re-enter your 4-digit Security PIN"
+                    className="w-full bg-gray-950 text-xs text-white border border-gray-805 rounded-xl px-4 py-3 font-mono placeholder-gray-600 focus:outline-none focus:border-emerald-500/80 transition-all"
+                  />
+                </div>
+              )}
+
               {/* Form submit */}
               <button
                 type="submit"
@@ -470,6 +510,7 @@ export default function LoginRegister({
                   setIsLogin(!isLogin);
                   setErrorMessage('');
                   setSuccessMsg('');
+                  setConfirmPassword('');
                 }}
                 className="text-xs text-emerald-400 hover:text-emerald-300 transition-all hover:underline cursor-pointer font-medium"
               >
