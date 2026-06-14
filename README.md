@@ -2,6 +2,8 @@
 
 SANKALP is a premium, full-stack digital companion built to empower Indian farmers with localized, real-time insights, smart cultivation planning, crop disease diagnostics, and peer-to-peer intelligence. Designed with accessibility in mind, it features multi-lingual support and a voice-interactive assistant to bridge the digital divide in agriculture.
 
+![SANKALP Dashboard Mockup](assets/sankalp_dashboard.png)
+
 ---
 
 ## 🌾 Key Features & Workflow
