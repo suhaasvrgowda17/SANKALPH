@@ -1,0 +1,6 @@
+{
+  "name": "Sankalp",
+  "description": "Voice-First AI Decision Support Platform for Farmers with offline capability, market analytics, and disease diagnosis.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
